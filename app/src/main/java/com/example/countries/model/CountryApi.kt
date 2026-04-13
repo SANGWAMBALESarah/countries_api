@@ -6,8 +6,12 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
 interface CountryApi {
-    @GET("v3.1/lang/french")
-    suspend fun getCountries(): List<Country>
+    @GET("v3.1/all?fields=name,flags,capital,population,continents")
+    suspend fun getAllCountries(): List<Country>
+
+    @GET("v3.1/region/africa?fields=name,flags,capital,population,continents")
+    suspend fun getAfricaCountries(): List<Country>
+
     companion object{
         fun create(): CountryApi {
             return Retrofit.Builder()

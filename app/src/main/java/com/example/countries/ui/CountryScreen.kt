@@ -8,14 +8,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -30,17 +36,43 @@ import com.example.countries.viewmodel.CountryViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CountryApp(viewModel: CountryViewModel = viewModel()) {
-    val countries by viewModel.countries.observeAsState(initial = emptyList())
+fun CountryScreen(
+    viewModel: CountryViewModel = viewModel(),
+    onBackClick: () -> Unit
+) {
+    val filteredCountries by viewModel.filteredCountries.observeAsState(initial = emptyList())
+    val searchQuery by viewModel.searchQuery.observeAsState(initial = "")
+    val isLoading by viewModel.isLoading.observeAsState(initial = false)
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Liste des Pays") })
+            TopAppBar(
+                title = { Text("Liste des Pays") },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
         }
     ) { padding ->
-        LazyColumn(modifier = Modifier.padding(padding)) {
-            items(countries) { country ->
-                CountryItem(country)
+        Column(modifier = Modifier.padding(padding)) {
+            SearchBar(query = searchQuery) { newQuery ->
+                viewModel.setSearchQuery(newQuery)
+            }
+
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(16.dp)
+                )
+            } else {
+                LazyColumn {
+                    items(filteredCountries) { country ->
+                        CountryItem(country)
+                    }
+                }
             }
         }
     }
