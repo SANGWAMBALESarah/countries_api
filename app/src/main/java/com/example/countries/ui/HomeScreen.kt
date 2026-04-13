@@ -16,6 +16,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -27,7 +28,7 @@ fun HomeScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Pays du Monde") })
+            TopAppBar(title = { })
         }
     ) { padding ->
         Column(
@@ -39,12 +40,13 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Sélectionnez une option",
-                style = MaterialTheme.typography.headlineMedium,
-                fontSize = 28.sp
+                text = "KARIBU",
+                style = MaterialTheme.typography.displayLarge,
+                fontWeight = FontWeight.Bold,
+                fontSize = 72.sp
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = onAllCountriesClick,
@@ -52,7 +54,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .height(60.dp)
             ) {
-                Text("Tous les pays du monde", fontSize = 16.sp)
+                Text("Voir les pays", fontSize = 18.sp, fontWeight = FontWeight.Medium)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -63,9 +65,8 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .height(60.dp)
             ) {
-                Text("Pays d'Afrique", fontSize = 16.sp)
+                Text("Voir les pays africains", fontSize = 16.sp)
             }
         }
     }
 }
-
