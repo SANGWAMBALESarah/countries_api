@@ -1,9 +1,9 @@
-package com.example.countries.data
+package com.example.countries.model
 
+import com.example.countries.data.Country
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
-import kotlin.jvm.java
 
 interface CountryApi {
     @GET("v3.1/lang/french")
