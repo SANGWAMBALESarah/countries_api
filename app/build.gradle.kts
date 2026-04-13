@@ -55,4 +55,13 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    //viewModel
+    implementation(libs.androidx.lifecycle.viewmodel)
+//Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
+//COIL
+    implementation(libs.coil.kt)
+    implementation(libs.coil.network.okhttp)
 }
